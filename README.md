@@ -61,17 +61,9 @@ docs/                 安装、架构与使用说明
 scripts/              配置与仓库内容检查工具
 ```
 
-## 既有对照实验
+## 量化评测
 
-单门操作系统课程、9 份资料、24 个问答场景。下表来自此前版本的实验，对照覆盖与时间开销。
-
-| 指标 | 固定 RAG | Agent |
-| --- | ---: | ---: |
-| 正文引用对标注证据的覆盖 | 84.7% | 95.8% |
-| 每轮平均模型调用 | 1.143 | 2.583 |
-| 耗时中位数 | 24.695 秒 | 32.085 秒 |
-
-证据覆盖基于 72 个匹配轮次，均完成、有标注证据且未降级。调用数和耗时按每组 84 个已完成轮次统计，问答并发为 4。该次实验的人工完整性和引用支撑度评分尚未填写。公开虚构题集和复跑方法见[评测工具](docs/EVALUATION.md)。
+项目已在一门操作系统课程上对照检索策略、固定 RAG 与 Agent。查看[量化评测结果](docs/EVALUATION_RESULTS.md)与[复跑方法](docs/EVALUATION.md)。
 
 ## 隐私、费用与限制
 
@@ -89,7 +81,8 @@ scripts/              配置与仓库内容检查工具
 - [课程资料库](docs/LIBRARY.md)
 - [对话、引用与流式运行](docs/CONVERSATIONS.md)
 - [Agent 工具与预算](docs/AGENT.md)
-- [评估工具](docs/EVALUATION.md)
+- [量化评测结果](docs/EVALUATION_RESULTS.md)
+- [评测工具](docs/EVALUATION.md)
 - [领域术语](GLOSSARY.md)
 - [开发记录](CHANGELOG.md)
 

@@ -1,5 +1,7 @@
 # 评估工具
 
+已完成实验的指标、样本量和计时口径见[量化评测结果](EVALUATION_RESULTS.md)。
+
 ## 确定性回归
 
 `backend/tests/` 使用临时数据库、测试向量、脚本化模型和模拟网络，检查课程范围、资料发布、对话状态、工具预算、来源保存、取消/恢复及配置。这些用例验证应用流程，运行命令见[构建与本地检查](GETTING_STARTED.md#构建与本地检查)。
@@ -32,7 +34,7 @@ backend/.venv/Scripts/python.exe backend/evaluation/real_course.py run
 
 已有快照时从 `validate` 开始。换课程时指定 `--course`、`--snapshot` 和 `--cases`。题库 JSON 包含 `retrieval` 和 `qa`。检索题用 `R01` 这样的题号、题型、问题、参考要点和证据组。每个证据组列出可互换的 `document`、`section` 和 `anchor`，分页资料可附 `page`。问答题用 `Q01` 这样的题号，可通过 `from_retrieval` 复用检索题，也可直接标注 `turns`。资料不足题单独标记 `gap`。
 
-正式运行分别度量 BM25、纯向量、融合和融合加重排，并对照固定 RAG 与 Agent 的问答表现。固定 RAG 记录进程内耗时，Agent 耗时包含 API 排队和轮询。问答默认串行、重复 3 次。`--workers` 可并发不同场景，比较耗时时须记录并发数。真实课程评测关闭 LangSmith 自动追踪。嵌入、重排和回答仍使用项目已配置的模型服务，远程服务会接收相应输入。
+正式运行分别度量 BM25、纯向量、融合和融合加重排，并对照固定 RAG 与 Agent 的问答表现。当前脚本中，固定 RAG 记录进程内耗时，Agent 耗时包含 API 排队和轮询。问答默认串行、重复 3 次。`--workers` 可并发不同场景，比较耗时时须记录并发数。真实课程评测关闭 LangSmith 自动追踪。嵌入、重排和回答仍使用项目已配置的模型服务，远程服务会接收相应输入。
 
 ```powershell
 backend/.venv/Scripts/python.exe backend/evaluation/course_report.py review
