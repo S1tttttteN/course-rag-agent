@@ -97,6 +97,123 @@ flowchart TD
 | `backend/migrations/` | Alembic 数据库基线和后续迁移 |
 | `backend/evaluation/` | 离线固定 RAG 基线和对照评测 |
 
+### 源码目录树
+
+关键函数和类的入口标在对应文件旁。
+
+```text
+course-rag-agent/
+├── frontend/                                    # React 界面和浏览器端交互
+│   ├── vite.config.ts                           # 配置开发和预览环境的 /api 代理及 PDF 阅读资源
+│   └── src/
+│       ├── main.tsx                             # 挂载 React 应用并启用浏览器路由
+│       ├── app/
+│       │   └── App.tsx                          # 管理课程首页、课程导航和页面路由
+│       ├── api/                                 # 对接后端 HTTP 和 SSE 接口
+│       │   ├── client.ts                        # 封装 fetch，统一解析响应与错误
+│       │   ├── courses.ts                       # 封装课程列表、创建、编辑和删除请求
+│       │   ├── documents.ts                     # 封装资料上传、版本操作、预览和原件读取请求
+│       │   └── conversations.ts                 # 封装对话、问答和取消请求，并创建 EventSource
+│       ├── features/                            # 按课程、资料和对话组织业务界面
+│       │   ├── courses/
+│       │   │   └── CourseEditor.tsx             # 编辑课程名称和描述
+│       │   ├── documents/
+│       │   │   └── DocumentLibrary.tsx          # 管理资料上传、替换、重试、删除和原文入口
+│       │   └── conversations/
+│       │       ├── ChatWorkspace.tsx            # send() 提交问题，订阅运行事件并更新对话
+│       │       ├── Answer.tsx                   # 渲染 Markdown 回答并把有效引用编号变成可点击链接
+│       │       ├── SourceDetails.tsx            # 展示引用快照、资料版本、页码和来源状态
+│       │       └── recentConversation.ts        # 在浏览器中记录最近打开的会话
+│       ├── components/                          # 公共交互和站内原文阅读
+│       │   ├── Dialog.tsx                       # 提供新建、编辑和删除等操作使用的弹窗
+│       │   ├── DocumentReadingWindow.tsx        # 按文件格式选择阅读器，管理桌面浮窗和窄屏面板
+│       │   ├── ReadingPanel.tsx                 # 在窄屏显示底部阅读面板
+│       │   ├── PdfReader.tsx                    # 用 PDF.js 渲染原件，支持页码定位、滚动和缩放
+│       │   ├── TextDocumentReader.tsx           # 显示 TXT 或 Markdown，并定位、高亮引用
+│       │   ├── RichDocumentReader.tsx           # 在隔离的阅读框中显示 HTML 或 DOCX，并定位引用
+│       │   └── useMediaQuery.ts                 # 订阅媒体查询，提供导航和阅读布局的响应式断点
+│       ├── types/
+│       │   ├── course.ts                        # 定义课程数据与表单输入类型
+│       │   ├── document.ts                      # 定义资料、版本、预览和资料库配置类型
+│       │   └── conversation.ts                  # 定义对话、消息、Run、引用和工具记录类型
+│       ├── styles/
+│       │   └── global.css                       # 定义全局样式和响应式布局
+│       └── vite-env.d.ts                        # 引入 Vite 客户端类型
+├── backend/                                     # FastAPI 后端、数据库迁移、测试与评测
+│   ├── app/
+│   │   ├── main.py                              # 注册路由和异常处理，初始化数据库并管理后台资源的启停
+│   │   ├── api/                                 # 声明 HTTP 接口，校验请求并调用业务代码
+│   │   │   ├── courses.py                       # 课程增删改查接口和请求、响应模型
+│   │   │   ├── documents.py                     # 资料管理、内容预览和原件读取接口
+│   │   │   └── conversations.py                 # 对话、提问、取消和引用接口，run_events() 回放 SSE 事件
+│   │   ├── services/                            # 组织业务操作和数据库事务
+│   │   │   ├── courses.py                       # 处理课程目录，删除课程时登记存储清理任务
+│   │   │   ├── documents.py                     # 保存上传原件及版本，处理替换、重试、删除和分段阅读
+│   │   │   ├── conversations.py                 # 创建对话和 Run，组织消息、引用及 SSE 游标的详情快照
+│   │   │   ├── runs.py                          # snapshot() 保存引用，append() 提交正文增量，finish() 提交终态及事件
+│   │   │   └── rich_preview.py                  # 将 HTML 和 DOCX 转成隔离阅读器使用的静态预览
+│   │   ├── repositories/                        # 集中维护数据读写和查询条件
+│   │   │   ├── courses.py                       # CourseRepository 查询、保存和删除课程记录
+│   │   │   ├── documents.py                     # 查询资料和版本，active_chunks() 统一筛选课程当前可用片段
+│   │   │   └── conversations.py                 # 查询对话和消息，completed_turns() 读取已完成问答
+│   │   ├── qa/                                  # 调度问答、执行 Agent 并管理会话上下文
+│   │   │   ├── manager.py                       # RunManager 登记后台任务，控制并发、超时、取消和停机
+│   │   │   ├── agent.py                         # execute_agent() 装配 Agent，消费模型流并处理预算耗尽后的总结
+│   │   │   ├── history.py                       # 读取已完成历史和检查点，按需摘要并保存可续接状态
+│   │   │   ├── tools.py                         # 定义课程和联网工具，绑定本轮课程范围和引用上下文
+│   │   │   ├── tool_middleware.py               # manage_tool_call() 串行执行工具，限制次数和超时并记录进度
+│   │   │   ├── messages.py                      # 构造带来源的回答输入，提取正文并检测输出截断
+│   │   │   └── metrics.py                       # 统计对话模型调用次数和服务商返回的 Token 用量
+│   │   ├── retrieval/                           # 解析原件和检索课程或网页证据
+│   │   │   ├── loader.py                        # load_and_split() 提取正文、分块并保留来源位置
+│   │   │   ├── index.py                         # 管理本地 Chroma 客户端及课程向量集合，清理失效索引
+│   │   │   ├── search.py                        # 执行 BM25 和向量召回、RRF 融合、可选重排与版本复核
+│   │   │   ├── reranker.py                      # 调用重排服务，失败时退回初排结果
+│   │   │   └── web.py                           # 搜索公开网页并提取限长正文，校验目标地址和跳转
+│   │   ├── jobs/                                # 处理后台资料索引和清理
+│   │   │   └── indexing.py                      # IndexWorker 消费索引任务，发布成功版本并恢复中断任务
+│   │   ├── db/                                  # 声明业务数据库模型并管理连接
+│   │   │   ├── models.py                        # 定义课程、资料版本、Run、事件、引用等 ORM 表和约束
+│   │   │   └── session.py                       # 创建 SQLAlchemy 引擎和会话，设置 SQLite 外键和 WAL
+│   │   └── core/                                # 共享配置、模型工厂和锁
+│   │       ├── config.py                        # 加载环境变量并定义数据路径、允许的来源和上传上限
+│   │       ├── models.py                        # 登记模型服务商，创建聊天与嵌入客户端并计算嵌入配置标识
+│   │       └── locks.py                         # 提供资料目录和问答状态共用的 catalog_lock
+│   ├── alembic.ini                              # 配置 Alembic 迁移入口
+│   ├── migrations/                              # 管理业务数据库结构
+│   │   ├── env.py                               # 用应用的数据库引擎运行 Alembic 迁移
+│   │   ├── script.py.mako                       # 生成迁移脚本的模板
+│   │   └── versions/
+│   │       └── 0001_initial_agent.py            # 定义当前业务库的初始表结构
+│   ├── evaluation/                              # 运行离线问答及检索对照
+│   │   ├── cases.json                           # 公开虚构课程的问答题目和检查项
+│   │   ├── fixtures/                            # 公开虚构课程的资料样本
+│   │   ├── run.py                               # 在临时资料库运行公开题集的模型对照
+│   │   ├── fixed_rag.py                         # 实现固定 RAG 的离线问答基线
+│   │   ├── real_course.py                       # 运行冻结课程的检索与问答对照
+│   │   ├── course_dataset.py                    # 冻结课件快照并校验证据标注
+│   │   ├── course_report.py                     # 生成盲评表、汇总报告和 LangSmith 匿名实验数据
+│   │   ├── summarize.py                         # 把公开题集的运行记录汇总成 Markdown 报告
+│   │   └── smoke_ollama.py                      # 用虚构工具检查本地 Ollama 模型的工具调用
+│   └── tests/                                   # 确定性回归测试
+│       ├── agent_fakes.py                       # 提供脚本化聊天模型和流式测试替身
+│       ├── test_agent.py                        # 验证工具参数、预算、执行轨迹和引用登记
+│       ├── test_natural_agent.py                # 验证检查点、摘要恢复、联网许可和失败处理
+│       ├── test_conversations.py                # 验证对话持久化、SSE、取消和中断恢复
+│       ├── test_courses.py                      # 验证课程接口、持久化、参数校验和 CORS
+│       ├── test_documents.py                    # 验证资料版本发布、课程隔离、清理和索引恢复
+│       ├── test_model_config.py                 # 验证对话与嵌入模型的服务商配置
+│       ├── test_web.py                          # 用模拟网络验证网页地址检查和正文抽取
+│       ├── test_course_benchmark.py             # 验证证据计分、评测隔离和匿名导出
+│       └── test_repository_checks.py            # 验证仓库检查脚本对构造样例的检测
+├── scripts/                                     # 本地配置和仓库维护工具
+│   ├── env_config.py                            # 检查环境变量模板并同步本地 .env 的字段布局
+│   └── check_repository.py                      # 检查敏感路径及可能泄漏凭据的文件和 Git 记录
+└── .github/
+    └── workflows/
+        └── ci.yml                               # 自动检查仓库与配置，运行后端测试和前端构建
+```
+
 ## 数据与一致性
 
 业务表的核心字段、外键和应用引用见[数据库关系图](DATABASE.md)。

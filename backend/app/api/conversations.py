@@ -337,6 +337,7 @@ async def run_events(
         CourseNotFound: 指定课程不存在。
         conversations.ConversationError: 对话或运行不存在，或其归属与请求路径不符。
     """
+    #验证运行任务是否合法
     with SessionLocal() as session:
         conversations.require_run(
             session, str(course_id), str(conversation_id), str(run_id)
@@ -355,6 +356,7 @@ async def run_events(
             或终止状态下补发的 `done` 事件。
         """
         cursor, ticks = after, 0
+        #检测客户端是否断开
         while not await request.is_disconnected():
             # 每次轮询结束即释放会话，避免在 SSE 长连接上持有数据库事务。
             with SessionLocal() as database:
@@ -372,16 +374,22 @@ async def run_events(
                         .limit(100)
                     )
                 ]
+            #将事件转换为 SSE 格式
             for event_id, kind, data in rows:
                 cursor = event_id
                 yield f"id: {event_id}\nevent: {kind}\ndata: {data}\n\n"
                 if kind == "done":
                     return
+            #运行结束时补发 done 事件
             if state not in conversations.ACTIVE and not rows:
                 yield f"event: done\ndata: {json.dumps({'status': state})}\n\n"
                 return
+
+            #批量读取与轮询等待
             if len(rows) == 100:
                 continue
+
+            #心跳保活机制
             ticks += 1
             if ticks % 100 == 0:
                 yield ": keepalive\n\n"

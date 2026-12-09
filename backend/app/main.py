@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
-from app.api.courses import router
+from app.api.courses import router as courses_router
 from app.api.documents import router as documents_router
 from app.api.conversations import router as conversations_router
 from app.core.config import ALLOWED_ORIGINS, CHECKPOINT_PATH, DATA_DIR
@@ -38,26 +38,47 @@ async def lifespan(_app: FastAPI):
     Yields:
         应用初始化完成后的控制权，退出上下文时释放资源。
     """
+    #创建数据存储目录
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    #执行数据库迁移
     config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
     command.upgrade(config, "head")
+
+    #恢复历史运行状态
     runs.recover()
+
+    #创建序列化器
     serializer = JsonPlusSerializer(allowed_msgpack_modules=None)
+
+    #建立 Checkpoint 数据库连接
     async with aiosqlite.connect(CHECKPOINT_PATH) as connection:
         saver = AsyncSqliteSaver(connection, serde=serializer)
         await saver.setup()
+
+        #创建 RunManager
         _app.state.runs = RunManager(saver)
+
+        #启动后台索引工作线程
         worker = IndexWorker() if getattr(_app.state, "indexing_enabled", True) else None
         if worker:
             worker.start()
+
         try:
             yield
         finally:
+            #关闭 Agent 运行管理器
             await _app.state.runs.close()
+
+            #停止后台索引线程
             if worker:
                 worker.stop()
                 await asyncio.to_thread(worker.thread.join)
+
+            #关闭索引资源
             index.close()
+
+            #释放 SQLAlchemy 数据库连接池
             engine.dispose()
 
 
@@ -68,7 +89,7 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
-app.include_router(router, prefix="/api")
+app.include_router(courses_router, prefix="/api")
 app.include_router(documents_router, prefix="/api")
 app.include_router(conversations_router, prefix="/api")
 

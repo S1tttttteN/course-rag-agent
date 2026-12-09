@@ -363,6 +363,7 @@ def create_run(
     """
     with catalog_lock:
         conversation = require_conversation(session, course_id, conversation_id)
+        #检查是否存在活跃运行
         existing = session.scalar(
             select(Run.id).where(
                 Run.conversation_id == conversation_id, Run.status.in_(ACTIVE)
@@ -370,6 +371,8 @@ def create_run(
         )
         if existing:
             raise ConversationError("这段对话正在生成回答，请等待完成或先停止。", 409)
+
+        #创建 Run 对象
         run = Run(
             id=str(uuid4()),
             conversation_id=conversation_id,
@@ -378,6 +381,7 @@ def create_run(
         )
         session.add(run)
         session.flush()
+        #创建用户消息
         session.add(
             Message(
                 conversation_id=conversation_id,
@@ -387,6 +391,7 @@ def create_run(
                 status="completed",
             )
         )
+        #创建 AI 消息
         session.add(
             Message(
                 conversation_id=conversation_id,
@@ -396,9 +401,11 @@ def create_run(
                 status="pending",
             )
         )
+        #自动生成对话标题
         if conversation.title == "新对话":
             conversation.title = question[:40]
         conversation.updated_at = utc_now()
+        #创建初始 SSE 事件
         event(session, run.id, "status", {"status": "queued", "phase": "等待回答"})
         session.commit()
         return run_info(session, run)

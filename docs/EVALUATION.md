@@ -69,6 +69,13 @@ backend/.venv/Scripts/python.exe backend/evaluation/real_course.py run
 
 正式运行分别度量 BM25、纯向量、融合和融合加重排，并对照固定 RAG 与 Agent 的问答表现。当前脚本中，固定 RAG 记录进程内耗时，Agent 耗时包含 API 排队和轮询。问答默认串行、重复 3 次。`--workers` 可并发不同场景，比较耗时时须记录并发数。真实课程评测关闭 LangSmith 自动追踪。嵌入、重排和回答仍使用项目已配置的模型服务，远程服务会接收相应输入。
 
+仅比较检索时使用 `--retrieval-only`。它使用同一重排器对照 BM25、纯向量和混合检索的重排前后结果，各策略最多送入 20 条候选并输出前 4 条。它会重新建立评测索引和执行检索，无需调用对话模型。完整 30 题最多发起 90 次重排，远程嵌入和重排服务会接收相应课程文本和查询。已有结果文件时，用 `--output` 指定新路径。
+
+```powershell
+backend/.venv/Scripts/python.exe backend/evaluation/real_course.py run --retrieval-only
+backend/.venv/Scripts/python.exe backend/evaluation/course_report.py report --raw .cache/os-benchmark/retrieval-rerank.json --output .cache/os-benchmark/retrieval-rerank.md
+```
+
 ```powershell
 backend/.venv/Scripts/python.exe backend/evaluation/course_report.py review
 backend/.venv/Scripts/python.exe backend/evaluation/course_report.py report --reviews .cache/os-benchmark/blind

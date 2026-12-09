@@ -18,7 +18,7 @@ from evaluation.course_dataset import QA_CATEGORIES, RETRIEVAL_CATEGORIES, read_
 from evaluation.real_course import ROOT, WORK
 
 
-RETRIEVAL_CONFIGS = ("bm25", "vector", "hybrid", "hybrid_rerank")
+RETRIEVAL_CONFIGS = ("bm25", "vector", "hybrid", "bm25_rerank", "vector_rerank", "hybrid_rerank")
 SCORE_FIELDS = ("completeness", "citation_support", "gap_correct")
 
 
@@ -101,22 +101,29 @@ def qa_usage(row):
 
 
 def render_report(report, scores):
-    """按题型生成两张对照表及实际观察到的可复核记录。"""
+    """按题型生成检索与已运行的问答对照，以及可复核记录。"""
     documents = report["manifest"]["documents"]
+    parameters = report["parameters"]
+    qa_settings = ""
+    chat_model = ""
+    if not parameters.get("retrieval_only"):
+        qa_settings = f" 重复：{parameters['repeats']}。问答并发：{parameters['workers']}。"
+        chat_model = f"对话模型：{report['models']['chat_model']}；"
     lines = [
         "# 操作系统课程评测", "",
         f"- 状态：{report['status']}。资料 {len(documents)} 份，评测索引 {sum(report['indexed_chunks'].values())} 个片段。",
         f"- 应用版本：{report['application_version']}。题库 SHA-256：`{report['cases_sha256']}`。",
-        f"- 分块：{report['manifest']['chunk_size']} / {report['manifest']['chunk_overlap']}。"
-        f" 重复：{report['parameters']['repeats']}。问答并发：{report['parameters']['workers']}。",
-        f"- 对话模型：{report['models']['chat_model']}；嵌入模型：{report['models']['embedding_model']}；"
+        f"- 分块：{report['manifest']['chunk_size']} / {report['manifest']['chunk_overlap']}。{qa_settings}",
+        f"- {chat_model}嵌入模型：{report['models']['embedding_model']}；"
         f"重排模型：{report['models']['reranker'].get('model', '未指定')}。",
         "- 资料版本与 SHA-256 见原始报告 `manifest.documents`。每个分数后括号为有效样本数。", "",
         "## 检索对照", "",
         "| 题型 | 配置 | 有效 / 总数 | 降级数 | Recall@4 | MRR@4 | 耗时中位数（秒） |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
-    for category, group in grouped(report["retrieval"], RETRIEVAL_CATEGORIES, RETRIEVAL_CONFIGS):
+    present = {row["configuration"] for row in report["retrieval"]}
+    retrieval_configs = tuple(config for config in RETRIEVAL_CONFIGS if config in present)
+    for category, group in grouped(report["retrieval"], RETRIEVAL_CATEGORIES, retrieval_configs):
         paired = set.intersection(*({row["id"] for row in rows if not row["degraded"]} for rows in group.values()))
         for config, rows in group.items():
             valid = [row for row in rows if not row["degraded"]]
@@ -126,8 +133,14 @@ def render_report(report, scores):
                 f"{metric(row['recall_at_4'] for row in comparable)} | {metric(row['mrr_at_4'] for row in comparable)} | "
                 f"{metric((row['elapsed_seconds'] for row in comparable), median)} |"
             )
+    lines.extend(["", "检索对照使用所有参评配置均正常执行的题。重排耗时包括召回时间。"])
+    if limit := parameters.get("rerank_candidate_limit"):
+        lines.append(f"每种召回策略最多送入 {limit} 条候选重排。")
+    if not report["qa"]:
+        lines.extend(["", "## 复核记录", "", *case_examples(report)])
+        return "\n".join(lines) + "\n"
     lines.extend([
-        "", "检索对照使用四组均正常执行的题。重排耗时包括相同候选池的召回时间。", "",
+        "",
         "## 问答对照", "",
         "| 题型 | 配置 | 完成 / 总数 | 超时 | 检索降级 / 有记录 | 完整性 /2 | 引用支撑 /2 | 缺口通过率 | 耗时中位数（秒） | 平均模型调用 | 平均输入 / 输出 Token |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -155,7 +168,7 @@ def render_report(report, scores):
                 f"{metric(value.get('model_calls') for value in tokens)} | "
                 f"{metric(value.get('input_tokens') for value in tokens)} / {metric(value.get('output_tokens') for value in tokens)} |"
             )
-    if report["parameters"].get("timing"):
+    if parameters.get("timing"):
         lines.extend(["", "固定 RAG 记录进程内耗时，Agent 耗时包含问答 API 的排队及轮询。"])
     lines.extend(["", "未填写的盲评分数保持为空。补齐同题同轮评分后可做配对质量对照。", ""])
     for left, right in (("rag", "agent"), ("rag", "rag_rerank")):

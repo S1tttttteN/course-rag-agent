@@ -219,12 +219,16 @@ def finish(run_id, state, error="", *, agent_checkpoint_id=None):
         error: 要记录的失败或中断说明。
         agent_checkpoint_id: 仅随成功终态提交的会话检查点 ID。
     """
+    #获取锁与数据库会话
     with catalog_lock, SessionLocal() as session:
+        #检查运行状态，保证幂等性
         run = session.get(Run, run_id)
         if run is None or run.status not in ACTIVE:
             return
+        #处理取消与完成之间的竞争
         if run.status == "cancelling" and state == "completed":
             state = "cancelled"
+        #更新 Run 的终态
         run.status = state
         if state == "completed":
             run.agent_checkpoint_id = agent_checkpoint_id
@@ -235,12 +239,18 @@ def finish(run_id, state, error="", *, agent_checkpoint_id=None):
             "failed": "回答失败",
         }[state]
         run.error = error
+
+        #同步更新 Message 状态
         message = session.scalar(
             select(Message).where(Message.run_id == run_id, Message.role == "assistant")
         )
         message.status = state
+
+        #检查回答中的引用
         known = {source["number"] for source in citations_for_run(session, run_id)}
         unknown = unregistered_citations(message.content, known)
+
+        #统计 Agent 运行耗时
         trace = json.loads(run.trace)
         trace["elapsed_seconds"] = round(
             (
@@ -248,6 +258,7 @@ def finish(run_id, state, error="", *, agent_checkpoint_id=None):
             ).total_seconds(),
             3,
         )
+        #处理尚未结束的工具调用
         for tool in trace.get("tools", []):
             if tool["status"] == "running":
                 tool["status"] = "interrupted"
@@ -255,9 +266,12 @@ def finish(run_id, state, error="", *, agent_checkpoint_id=None):
                 event(session, run_id, "tool", tool)
         if unknown:
             trace["unknown_citations"] = unknown
+
+        #保存执行轨迹并更新对话时间
         run.trace = json.dumps(trace, ensure_ascii=False)
         conversation = session.get(Conversation, run.conversation_id)
         conversation.updated_at = utc_now()
+        #生成 SSE 结束事件
         event(
             session,
             run_id,

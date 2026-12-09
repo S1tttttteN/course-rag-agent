@@ -30,14 +30,14 @@ class RunManager:
 
     def __init__(self, checkpointer):
         """使用应用级检查点连接初始化问答任务和并发限制。"""
-        self.checkpointer = checkpointer
-        self.submission_lock = asyncio.Lock()
-        self.tasks = {}
-        self.offloads = set()
+        self.checkpointer = checkpointer    #LangGraph 检查点管理器，用于恢复对话状态
+        self.submission_lock = asyncio.Lock()   #异步互斥锁，防止多个协程同时提交任务造成竞争
+        self.tasks = {}     #保存所有已登记、尚未清理的问答任务
+        self.offloads = set()   #保存尚未清理的线程卸载任务
         from app.core.models import CHAT_PROVIDER
 
-        self.semaphore = asyncio.Semaphore(1 if CHAT_PROVIDER == "ollama" else 2)
-        self.closing = False
+        self.semaphore = asyncio.Semaphore(1 if CHAT_PROVIDER == "ollama" else 2)   #控制同时执行问答的数量
+        self.closing = False    #标记服务是否正在关闭
 
     async def submit(self, session, course_id, conversation_id, question, *, web_search=False):
         """在提交锁内检查队列容量，保存问答后启动任务。

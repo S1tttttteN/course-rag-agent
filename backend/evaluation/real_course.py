@@ -221,9 +221,14 @@ def run_experiment(args, manifest, retrieval, qa, temporary):
     app.state.indexing_enabled = False
     if args.smoke:
         retrieval = retrieval[:1]
+    if args.retrieval_only:
+        qa = []
+    elif args.smoke:
         qa = [next(case for case in qa if case["category"] == "followup")]
     repeats = 1 if args.smoke else args.repeats
     reranker = reranker_status()
+    if args.retrieval_only and not reranker["enabled"]:
+        raise ValueError("检索重排对照需要可用的重排配置。")
     report = {
         "status": "running", "run_id": uuid4().hex, "application_version": app.version,
         "manifest": manifest,
@@ -232,6 +237,8 @@ def run_experiment(args, manifest, retrieval, qa, temporary):
         "parameters": {
             "repeats": repeats, "workers": args.workers, "top_k": TOP_K, "smoke": args.smoke,
             "retrieval_top_k": RETRIEVAL_TOP_K, "web_search": False,
+            "retrieval_only": args.retrieval_only,
+            "rerank_candidate_limit": RERANK_CANDIDATE_LIMIT if args.retrieval_only else None,
             "qa": {
                 mode: {"semantic": True, "rerank": reranker["enabled"]} for mode in QA_CONFIGS
             },
@@ -245,7 +252,9 @@ def run_experiment(args, manifest, retrieval, qa, temporary):
         report["indexed_chunks"] = {key: len(values) for key, values in chunks.items()}
         write_json(args.output, report)
         for index, case in enumerate(retrieval):
-            report["retrieval"].extend(run_retrieval_case(course, case, gold[case["id"]], index))
+            report["retrieval"].extend(run_retrieval_case(
+                course, case, gold[case["id"]], index, rerank_single_routes=args.retrieval_only,
+            ))
             write_json(args.output, report)
             print(f"retrieval {index + 1}/{len(retrieval)}", flush=True)
 
@@ -275,11 +284,16 @@ def main():
     parser.add_argument("--course", default="操作系统")
     parser.add_argument("--snapshot", type=Path, default=WORK / "snapshot")
     parser.add_argument("--cases", type=Path, default=WORK / "cases.json")
-    parser.add_argument("--output", type=Path, default=WORK / "raw.json")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--repeats", type=int, choices=range(1, 6), default=3)
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--retrieval-only", action="store_true", help="只运行三种召回策略各自的重排前后对照")
     args = parser.parse_args()
+    if args.output is None:
+        args.output = WORK / ("retrieval-rerank.json" if args.retrieval_only else "raw.json")
+    if args.command == "run" and args.retrieval_only and args.output.exists():
+        parser.error("检索对照输出已存在，请用 --output 指定新文件。")
     disable_tracing()
     if args.command == "freeze":
         manifest = freeze(args.course, args.snapshot)

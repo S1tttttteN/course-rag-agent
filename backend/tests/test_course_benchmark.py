@@ -80,6 +80,37 @@ class CourseBenchmarkTests(unittest.TestCase):
         self.assertFalse(rows[-2]["degraded"])
         self.assertTrue(rows[-1]["degraded"])
 
+    def test_each_retrieval_strategy_can_rerank_under_the_same_candidate_limit(self):
+        """三条召回策略各自产出重排前后结果，并共用候选上限。"""
+        case = {"id": "R01", "category": "exact", "question": "查询", "evidence": []}
+        candidates = [{"id": str(number)} for number in range(30)]
+
+        def rank(course, query, *, semantic, keyword):
+            """返回当前召回策略的候选及执行标记。"""
+            return candidates, {"semantic": semantic, "keyword": keyword}
+
+        def finish(course, query, ranked, trace, top_k, rerank):
+            """模拟把最后一条候选提升到首位。"""
+            ordered = list(reversed(ranked)) if rerank else ranked
+            return {"results": ordered[:top_k], "trace": {**trace, "reranked": rerank}}
+
+        with (
+            patch("app.retrieval.search.rank_candidates", side_effect=rank) as recall,
+            patch("app.retrieval.search.finish_search", side_effect=finish) as rerank,
+        ):
+            rows = list(run_retrieval_case("course", case, [{"19"}], 0, rerank_single_routes=True))
+        self.assertEqual(recall.call_count, 3)
+        self.assertEqual([row["configuration"] for row in rows], [
+            "bm25", "bm25_rerank", "vector", "vector_rerank", "hybrid", "hybrid_rerank",
+        ])
+        for before, after, result in zip(
+            rerank.call_args_list[::2], rerank.call_args_list[1::2], rows[1::2], strict=True,
+        ):
+            self.assertIs(before.args[2], after.args[2])
+            self.assertEqual(result["rerank_candidate_count"], 20)
+            self.assertEqual(result["recall_at_4"], 1)
+            self.assertFalse(result["degraded"])
+
     def test_qa_reuses_only_the_same_scenario_conversation(self):
         """Agent 复用场景会话，固定 RAG 使用独立的内存历史。"""
         client = Mock()
