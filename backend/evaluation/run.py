@@ -74,6 +74,7 @@ def scenario_turns(client, course, questions, modes, timeout):
         配置、轮次下标、回答记录、耗时及起止时间。失败后的追问标为跳过。
     """
     from evaluation.fixed_rag import run_fixed_turn
+    from anyio.from_thread import BlockingPortal
 
     for mode in modes:
         history = []
@@ -94,7 +95,12 @@ def scenario_turns(client, course, questions, modes, timeout):
                 except TimeoutError:
                     answer, elapsed = {"status": "timeout"}, round(time.monotonic() - started, 3)
             else:
-                answer, elapsed = asyncio.run(run_fixed_turn(course, question, history, timeout))
+                # 远程聊天客户端会复用异步连接。测试应用启动时，与 Agent 共用其事件循环。
+                portal = getattr(client, "portal", None)
+                if isinstance(portal, BlockingPortal):
+                    answer, elapsed = portal.call(run_fixed_turn, course, question, history, timeout)
+                else:
+                    answer, elapsed = asyncio.run(run_fixed_turn(course, question, history, timeout))
             previous_completed = answer["status"] == "completed"
             yield mode, index, answer, elapsed, started_at, datetime.now(timezone.utc).isoformat()
 

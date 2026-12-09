@@ -254,6 +254,11 @@ def get_llm():
         model=CHAT_MODEL or conf["default_model"],
         api_key=_get_api_key(conf, CHAT_PROVIDER, "对话模型"),
         base_url=conf["base_url"],
+        extra_body=(
+            {"enable_thinking": False}
+            if CHAT_PROVIDER == "qwen" and CHAT_MODEL.startswith("deepseek-v4")
+            else None
+        ),
         temperature=0,
         timeout=45,
         max_retries=1,

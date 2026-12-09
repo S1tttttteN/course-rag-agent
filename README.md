@@ -63,7 +63,7 @@ scripts/              配置与仓库内容检查工具
 
 ## 量化评测
 
-项目已在一门操作系统课程上对照检索策略、固定 RAG 与 Agent。查看[量化评测结果](docs/EVALUATION_RESULTS.md)与[复跑方法](docs/EVALUATION.md)。
+项目在自编公开课程和内部操作系统课程上分别对照检索策略、固定 RAG 与 Agent。公开集包含 60 道检索题及 24 个专项问答场景，可用仓库中的资料和冻结题库复跑。 [公开评测结果](docs/EVALUATION_PUBLIC.md) · [复跑方法](docs/EVALUATION.md)
 
 ## 隐私、费用与限制
 
@@ -81,7 +81,7 @@ scripts/              配置与仓库内容检查工具
 - [课程资料库](docs/LIBRARY.md)
 - [对话、引用与流式运行](docs/CONVERSATIONS.md)
 - [Agent 工具与预算](docs/AGENT.md)
-- [量化评测结果](docs/EVALUATION_RESULTS.md)
+- [公开评测结果](docs/EVALUATION_PUBLIC.md)
 - [评测工具](docs/EVALUATION.md)
 - [领域术语](GLOSSARY.md)
 - [开发记录](CHANGELOG.md)

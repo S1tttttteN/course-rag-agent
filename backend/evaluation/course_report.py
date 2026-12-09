@@ -27,7 +27,7 @@ def row_key(row):
     return (row["configuration"], row["id"], row.get("repeat", 1), row.get("turn", 1))
 
 
-def prepare_review(report, folder):
+def prepare_review(report, folder, *, selected=None):
     """打乱已完成回答并生成匿名评分表和独立的本地对照键。"""
     review_file = folder / "review.json"
     key_file = folder / "review-key.json"
@@ -39,7 +39,7 @@ def prepare_review(report, folder):
     for row in report["qa"]:
         scenario = row_key(row)[:3]
         previous = questions[scenario]
-        if row["answer"]["status"] == "completed":
+        if row["answer"]["status"] == "completed" and (selected is None or row_key(row) in selected):
             blind = uuid4().hex
             mapping[blind] = row_key(row)
             items.append({

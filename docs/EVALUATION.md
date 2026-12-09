@@ -1,10 +1,43 @@
 # 评估工具
 
-已完成实验的指标、样本量和计时口径见[量化评测结果](EVALUATION_RESULTS.md)。
+当前可复跑的公开基准及其指标见[公开评测结果](EVALUATION_PUBLIC.md)。先前基于真实课程旧题库的实验见[历史评测结果](EVALUATION_RESULTS.md)。
 
 ## 确定性回归
 
 `backend/tests/` 使用临时数据库、测试向量、脚本化模型和模拟网络，检查课程范围、资料发布、对话状态、工具预算、来源保存、取消/恢复及配置。这些用例验证应用流程，运行命令见[构建与本地检查](GETTING_STARTED.md#构建与本地检查)。
+
+## 公开与内部基准
+
+新版基准通过同一套代码验证关键词与向量的互补性、RRF 排序、重排以及这些变化能否改善回答。公开语料由 8 份自编 Markdown 组成，内部语料使用既有 HTML 快照。每套 60 道新检索题同时用于单轮问答，另有 24 个专项场景。 [公开题库和语料](../backend/evaluation/public_os/) · [公开评测结果](EVALUATION_PUBLIC.md)
+
+### 复跑公开集
+
+在 `.env` 设置 `DASHSCOPE_API_KEY` 和 `SILICONFLOW_API_KEY`。基准进程使用百炼的 `deepseek-v4.1-flash-1017` 回答和生成候选，用 `deepseek-v4-pro` 评分，向量与重排使用硅基流动的 `BAAI/bge-m3` 和 `BAAI/bge-reranker-v2-m3`。基准配置在当前进程生效。依赖可安装到项目的 Python 3.13 虚拟环境，或额外建一个评测环境。
+
+```powershell
+backend/.venv/Scripts/python.exe -m pip install -r backend/requirements-eval.txt
+backend/.venv/Scripts/python.exe backend/evaluation/benchmark.py validate --suite public
+backend/.venv/Scripts/python.exe backend/evaluation/benchmark.py run --suite public --smoke --workers 2
+backend/.venv/Scripts/python.exe backend/evaluation/benchmark.py run --suite public --workers 4
+backend/.venv/Scripts/python.exe backend/evaluation/benchmark.py score --suite public --workers 12
+backend/.venv/Scripts/python.exe backend/evaluation/benchmark.py review --suite public
+backend/.venv/Scripts/python.exe backend/evaluation/benchmark.py report --suite public
+```
+
+`validate` 无需密钥。`run --smoke` 提前验证发布、检索、追问、分页、隔离及消融。正式运行每套共 675 个计划回答轮次，另有索引、检索和评分请求。仅跑检索可加 `--retrieval-only` 并用 `--output` 指定独立原始报告。`score` 可重复执行以补齐失败的评分；`score`、`review`、`report` 用 `--raw` 读取另存的原始结果。Linux 或 macOS 将 Python 路径换成 `backend/.venv/bin/python`。
+
+### 如何解读
+
+- `Recall@4` 按四条结果覆盖的必需证据组计分。先看 BM25 前 20、向量前 20 和两路候选并集中的证据，再看它们是否进入 RRF 前 20、前 4 和重排后的前 4。六个同预算策略送入重排的候选最多 20 条。产品行使用混合候选池的实际大小。
+- 配对比较只纳入相应策略均正常且有该指标的记录。胜平负按检索题或问答场景计数，95% 区间以场景为单位自举。分开看两路互补题与其余题型，避免平均值掩盖某一类收益或退化。
+- 查阅覆盖按本轮登记来源计分，正文引用覆盖按实际写出的引用编号计分。Ragas 事实 F1 比较回答与参考答案，忠实度比较回答与当轮实际提供的证据。资料不足与隔离用专门判据，分页另查工具是否成功列目录并读取两个不同偏移。固定 RAG 和 Agent 的耗时分别记录进程内执行与 API 提交到轮询完成的时间。
+- `review` 产生最多 12 对匿名回答。按每题参考答案和引用原文，以 0–2 分填写完整性和引用支持，以 0 或 1 填写缺口判断。用 `report --reviews .cache/benchmark/public/blind` 汇总人工分值。运行与评分保留失败记录以及有效分母。
+
+### 内部集与重新出题
+
+内部默认快照为 `.cache/os-benchmark/snapshot/`。`benchmark.py candidates --suite internal` 从实际入库片段生成 Ragas 候选，`benchmark.py draft --suite internal` 按四类配额生成题库及独立模型审核文件。检查题目、参考答案与锚点后，将定稿放入 `.cache/benchmark/internal/cases.json`，再按公开流程将命令改为 `--suite internal` 运行。历史 30 题保留作为历史记录。内部测试数据、构建草稿、追踪和评测原始结果保存在忽略的缓存目录。发往百炼的内容包括出题、生成和评分所需文本，发往硅基流动的内容包括向量化及重排输入。
+
+Ragas 候选、原始报告和评分默认写入 `.cache/benchmark/`。运行期间关闭 Ragas 遥测和 LangSmith 自动追踪。外部读者可直接使用仓库已冻结的公开题库复跑。
 
 ## 真实模型对照
 

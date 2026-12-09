@@ -8,8 +8,8 @@ import sqlite3
 import tempfile
 
 
-RETRIEVAL_CATEGORIES = ("exact", "paraphrase", "multi_evidence")
-QA_CATEGORIES = (*RETRIEVAL_CATEGORIES, "followup", "insufficient")
+RETRIEVAL_CATEGORIES = ("exact", "paraphrase", "multi_evidence", "control")
+QA_CATEGORIES = (*RETRIEVAL_CATEGORIES, "followup", "insufficient", "pagination", "scope")
 
 
 def write_json(path, value):
@@ -178,7 +178,7 @@ def load_cases(path):
         for turn in item["turns"]:
             if not turn["question"] or not turn["reference"]:
                 raise ValueError(f"问答标注不完整：{item['id']}")
-            if item["category"] == "insufficient":
+            if item["category"] in ("insufficient", "scope"):
                 if not turn.get("gap") or turn["evidence"]:
                     raise ValueError(f"资料不足题须标明缺口：{item['id']}")
             elif not turn["evidence"]:

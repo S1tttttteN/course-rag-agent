@@ -63,7 +63,7 @@ async def rewrite_query(llm, question, history, callbacks=None):
     )
 
 
-async def run_fixed_turn(course, question, history, timeout):
+async def run_fixed_turn(course, question, history, timeout, *, retrieved=None):
     """执行固定 RAG 一轮，并把完成的问答加入该场景的历史。
 
     Args:
@@ -71,6 +71,7 @@ async def run_fixed_turn(course, question, history, timeout):
         question: 当前问题。
         history: 当前配置和场景下已完成的消息列表。
         timeout: 整轮执行秒数。
+        retrieved: 仅在检索消融中预先冻结的排序结果。
 
     Returns:
         与 Agent 评测共用的回答结构和进程内耗时。
@@ -88,7 +89,9 @@ async def run_fixed_turn(course, question, history, timeout):
             model = get_llm()
             messages = recent_history(history)
             query, note = await rewrite_query(model, question, messages, [usage])
-            result = await asyncio.to_thread(search_course_material, course, query)
+            result = retrieved
+            if result is None:
+                result = await asyncio.to_thread(search_course_material, course, query)
             trace = {**result["trace"], "rewrite_note": note}
             citations = [
                 {**row, "number": number, "chunk_id": row["id"], "kind": "course"}

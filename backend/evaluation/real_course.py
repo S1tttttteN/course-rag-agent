@@ -29,6 +29,7 @@ from evaluation.course_dataset import (
 ROOT = BACKEND.parent
 WORK = ROOT / ".cache" / "os-benchmark"
 RETRIEVAL_TOP_K = 4
+RERANK_CANDIDATE_LIMIT = 20
 
 
 def utc_now():
@@ -110,8 +111,16 @@ def retrieval_scores(result_ids, groups):
     return sum(bool(hits & group) for group in groups) / len(groups), 1 / first if first else 0.0
 
 
-def run_retrieval_case(course, case, groups, case_index):
-    """实跑三路召回，并让融合与重排组共享同一排序前候选。"""
+def hit_groups(ids, groups):
+    """返回检索结果覆盖的证据组编号，编号从一开始。"""
+    hits = set(ids)
+    return [index for index, group in enumerate(groups, 1) if hits & group]
+
+
+def run_retrieval_case(
+    course, case, groups, case_index, *, rerank_single_routes: bool = False, stages: bool = False,
+):
+    """评测三路召回，可同时保存各阶段命中和产品默认重排结果。"""
     from app.retrieval.search import finish_search, rank_candidates
 
     configurations = (("bm25", False, True), ("vector", True, False), ("hybrid", True, True))
@@ -121,26 +130,43 @@ def run_retrieval_case(course, case, groups, case_index):
         started = monotonic()
         ranked, trace = rank_candidates(course, query, semantic=semantic, keyword=keyword)
         recall_seconds = monotonic() - started
-        for rerank in ((False, True) if config == "hybrid" else (False,)):
+        limited = ranked[:RERANK_CANDIDATE_LIMIT] if rerank_single_routes else ranked
+        variants = [(config, False, limited)]
+        if rerank_single_routes or config == "hybrid":
+            variants.append((f"{config}_rerank", True, limited))
+        if stages and config == "hybrid":
+            variants.append(("product_rerank", True, ranked))
+        for label, rerank, candidates in variants:
             phase_start = utc_now() if rerank else start_time
             finishing = monotonic()
-            result = finish_search(course, query, ranked, trace, RETRIEVAL_TOP_K, rerank)
+            result = finish_search(course, query, candidates, trace, RETRIEVAL_TOP_K, rerank)
             elapsed = round(recall_seconds + monotonic() - finishing, 4)
             stopped = utc_now()
             actual = result["trace"]
             degraded = (
                 (semantic and not actual["semantic"])
                 or (keyword and not actual["keyword"])
-                or (rerank and bool(ranked) and not actual["reranked"])
+                or (rerank and bool(candidates) and not actual["reranked"])
             )
-            recall, mrr = retrieval_scores([row["id"] for row in result["results"]], groups)
+            ids = [row["id"] for row in result["results"]]
+            recall, mrr = retrieval_scores(ids, groups)
+            diagnostics = {}
+            if stages:
+                candidate_ids = [row["id"] for row in candidates]
+                diagnostics = {
+                    "candidate_ids": candidate_ids,
+                    "candidate_hits": hit_groups(candidate_ids, groups),
+                    "final_hits": hit_groups(ids, groups),
+                    "all_found": recall == 1,
+                }
             yield {
                 "id": case["id"], "category": case["category"],
-                "configuration": "hybrid_rerank" if rerank else config,
+                "configuration": label,
                 "question": query, "evidence": case["evidence"],
                 "evidence_chunk_ids": [sorted(group) for group in groups],
                 "started_at": phase_start, "ended_at": stopped, "elapsed_seconds": elapsed,
-                "recall_at_4": recall, "mrr_at_4": mrr, "degraded": degraded, **result,
+                "recall_at_4": recall, "mrr_at_4": mrr, "degraded": degraded,
+                "rerank_candidate_count": len(candidates) if rerank else None, **diagnostics, **result,
             }
 
 

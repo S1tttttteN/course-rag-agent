@@ -1,0 +1,1852 @@
+{
+  "retrieval": [
+    {
+      "id": "PUB-R01",
+      "category": "exact",
+      "question": "PD-12 用来查看什么？",
+      "reference": "调试指令 PD-12 展示任务状态转移。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "任务记录",
+            "anchor": "调试指令 PD-12 展示任务状态转移"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R02",
+      "category": "exact",
+      "question": "KPROC-7 下哪种操作保留原进程标识？",
+      "reference": "替换程序映像会保留原有进程标识。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "创建与替换",
+            "anchor": "替换程序映像会保留原有进程标识"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R03",
+      "category": "exact",
+      "question": "NEW-5 对应哪类尚未排队的任务？",
+      "reference": "调试项 NEW-5 标记尚未进入就绪队列的任务。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "运行条件",
+            "anchor": "调试项 NEW-5 标记尚未进入就绪队列的任务"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R04",
+      "category": "exact",
+      "question": "TH-8 展示什么范围？",
+      "reference": "线程检查项 TH-8 显示各线程的栈范围。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "栈与共享区",
+            "anchor": "线程检查项 TH-8 显示各线程的栈范围"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R05",
+      "category": "exact",
+      "question": "TLS-4 逐线程保存的是什么？",
+      "reference": "局部槽位 TLS-4 按线程分别保存错误码。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "线程局部状态",
+            "anchor": "局部槽位 TLS-4 按线程分别保存错误码"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R06",
+      "category": "exact",
+      "question": "RR-17 的时间片是多少？",
+      "reference": "用例 RR-17 的轮转时间片为 17 毫秒。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "轮转量子",
+            "anchor": "用例 RR-17 的轮转时间片为 17 毫秒"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R07",
+      "category": "exact",
+      "question": "AG-6 多久上调一次优先级？",
+      "reference": "策略 AG-6 每等待三个调度周期提升一级。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "优先级提升",
+            "anchor": "策略 AG-6 每等待三个调度周期提升一级"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R08",
+      "category": "exact",
+      "question": "QCAP-24 可以保存多少条记录？",
+      "reference": "用例 QCAP-24 的环形缓冲区最多保存 24 条记录。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "队列上界",
+            "anchor": "用例 QCAP-24 的环形缓冲区最多保存 24 条记录"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R09",
+      "category": "exact",
+      "question": "SEM-5 初始发放几个名额？",
+      "reference": "用例 SEM-5 初始发放五个并行处理名额。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "信号量",
+            "anchor": "用例 SEM-5 初始发放五个并行处理名额"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R10",
+      "category": "exact",
+      "question": "WAIT-2 输出什么关系？",
+      "reference": "诊断命令 WAIT-2 输出任务之间的等待边。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "等待图",
+            "anchor": "诊断命令 WAIT-2 输出任务之间的等待边"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R11",
+      "category": "exact",
+      "question": "LIVE-6 在监视记录里代表什么表现？",
+      "reference": "状态 LIVE-6 标记任务仍在执行重试，但迟迟没有提交结果。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "无进展",
+            "anchor": "状态 LIVE-6 标记任务仍在执行重试，但迟迟没有提交结果"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R12",
+      "category": "exact",
+      "question": "VM-4 的页大小是多少？",
+      "reference": "用例 VM-4 使用 4096 字节页。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "页内分解",
+            "anchor": "用例 VM-4 使用 4096 字节页"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R13",
+      "category": "exact",
+      "question": "FQ-3 有多少个可用页框？",
+      "reference": "跟踪项 FQ-3 保留三个可用页框。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "置换对照",
+            "anchor": "跟踪项 FQ-3 保留三个可用页框"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R14",
+      "category": "exact",
+      "question": "E17 的告警阈值是什么？",
+      "reference": "告警 E17 在连续三次漏采后触发。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "告警 E17",
+            "anchor": "告警 E17 在连续三次漏采后触发"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R15",
+      "category": "exact",
+      "question": "ISO-3 表示记录已经写到哪里？",
+      "reference": "记录项 ISO-3 表示输出已经进入隔离目录。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "隔离记录",
+            "anchor": "记录项 ISO-3 表示输出已经进入隔离目录"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R16",
+      "category": "paraphrase",
+      "question": "孩子程序结束很久了，家长程序还没领走结果。内核还留下了什么？",
+      "reference": "任务只保留供父进程读取的退出记录。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "任务记录",
+            "anchor": "任务只保留供父进程读取的退出记录"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R17",
+      "category": "paraphrase",
+      "question": "两份程序一起从同一个已打开的文本读取，甲往后读会影响乙从哪儿开始吗？",
+      "reference": "父子可以共享同一个打开文件的偏移量。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "文件描述符",
+            "anchor": "父子可以共享同一个打开文件的偏移量"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R18",
+      "category": "paraphrase",
+      "question": "同一程序中有两条执行路径，它们在哪些地方各有一份，哪些地方共用？",
+      "reference": "线程有各自的栈和寄存器，同一进程的线程共享地址空间。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "栈与共享区",
+            "anchor": "线程有各自的栈和寄存器，同一进程的线程共享地址空间"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R19",
+      "category": "paraphrase",
+      "question": "有个后台任务跑完就可以忘掉，主程序也无需取回它的结果。系统何时清掉它的登记？",
+      "reference": "其运行结束后由运行库回收，管理者不再等待返回值。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "线程回收",
+            "anchor": "其运行结束后由运行库回收，管理者不再等待返回值"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R20",
+      "category": "paraphrase",
+      "question": "机器只有一个执行核心，为什么两个加一操作仍可能少算一次？",
+      "reference": "即使只有一个处理器，两个线程的读改写也可能在切换时交错。最后一次写回基于旧值，最终计数可能小于预期。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "并行与交错",
+            "anchor": "即使只有一个处理器，两个线程的读改写也可能在切换时交错"
+          }
+        ],
+        [
+          {
+            "document": "thread",
+            "section": "并行与交错",
+            "anchor": "最后一次写回基于旧值，最终计数可能小于预期"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R21",
+      "category": "paraphrase",
+      "question": "从提交工作到界面第一次有反应，和等全部做完的计时，截止点分别在哪里？",
+      "reference": "响应时间从任务到达算到它第一次获得处理器。周转时间从任务到达算到完成。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "等待时间",
+            "anchor": "响应时间从任务到达算到它第一次获得处理器"
+          }
+        ],
+        [
+          {
+            "document": "schedule",
+            "section": "等待时间",
+            "anchor": "周转时间从任务到达算到完成"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R22",
+      "category": "paraphrase",
+      "question": "时间刚用完还能继续干的任务，接下来排到谁后面？",
+      "reference": "将任务放回就绪队列末尾。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "轮转量子",
+            "anchor": "将任务放回就绪队列末尾"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R23",
+      "category": "paraphrase",
+      "question": "被叫起来取东西，抢到进入权限之后发现东西又被别人拿走，接下来该怎么写等待判断？",
+      "reference": "等待线程被唤醒后应在持锁状态重新核对条件。判断写成循环，条件不满足的线程便会重新等待。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "条件等待",
+            "anchor": "等待线程被唤醒后应在持锁状态重新核对条件"
+          }
+        ],
+        [
+          {
+            "document": "sync",
+            "section": "条件等待",
+            "anchor": "判断写成循环，条件不满足的线程便会重新等待"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R24",
+      "category": "paraphrase",
+      "question": "两个人每次各抓一件工具就干等下一件，有什么统一约定能消掉这个闭环？",
+      "reference": "按序申请能切断循环等待条件。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "请求顺序",
+            "anchor": "按序申请能切断循环等待条件"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R25",
+      "category": "paraphrase",
+      "question": "甲乙先读着同一份内存内容，等甲第一次改它时，总体行为是什么？",
+      "reference": "共享的复制视图第一次发生写入时，为写入者分配独立页。另一方仍读到原页。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "写时复制",
+            "anchor": "共享的复制视图第一次发生写入时，为写入者分配独立页"
+          }
+        ],
+        [
+          {
+            "document": "memory",
+            "section": "写时复制",
+            "anchor": "另一方仍读到原页"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R26",
+      "category": "paraphrase",
+      "question": "地址转换的便签里没记这一条，内核可以先查哪里？",
+      "reference": "缓存未命中时可以查页表填充缓存。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "翻译缓存",
+            "anchor": "缓存未命中时可以查页表填充缓存"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R27",
+      "category": "paraphrase",
+      "question": "文件对应的一页内容没被改过，清理后下一次要用时从哪里取？",
+      "reference": "未修改的文件页之后可以从文件重新读取。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "脏页回收",
+            "anchor": "未修改的文件页之后可以从文件重新读取"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R28",
+      "category": "paraphrase",
+      "question": "监测记录空了一小段，为什么不应该直接拿上一条当成中间的数据？",
+      "reference": "中途遇到缺口时先标记间隔。不得用前一条记录直接填入空白。",
+      "evidence": [
+        [
+          {
+            "document": "lab",
+            "section": "中段复核",
+            "anchor": "中途遇到缺口时先标记间隔"
+          }
+        ],
+        [
+          {
+            "document": "lab",
+            "section": "中段复核",
+            "anchor": "不得用前一条记录直接填入空白"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R29",
+      "category": "paraphrase",
+      "question": "机器日历有可能被管理员调过，测一次任务实际耗了多久应看什么？",
+      "reference": "所有图表使用单调时钟算持续时间。",
+      "evidence": [
+        [
+          {
+            "document": "lab",
+            "section": "读数记录",
+            "anchor": "所有图表使用单调时钟算持续时间"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R30",
+      "category": "paraphrase",
+      "question": "刚恢复的第一条读数与持续运行的读数该怎样归档和比较？",
+      "reference": "冷启动样本独立归档，持续运行样本用于稳定性比较。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "冷启动",
+            "anchor": "冷启动样本独立归档，持续运行样本用于稳定性比较"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R31",
+      "category": "multi_evidence",
+      "question": "调试看到 E17。请说明触发条件，并在清理运行目录前交代还没保存到磁盘的记录怎么处理。",
+      "reference": "告警 E17 在连续三次漏采后触发。恢复前先把尚未落盘的日志复制到独立保全文件。独立文件不能放在原运行目录下。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "告警 E17",
+            "anchor": "告警 E17 在连续三次漏采后触发"
+          }
+        ],
+        [
+          {
+            "document": "lab",
+            "section": "日志恢复",
+            "anchor": "恢复前先把尚未落盘的日志复制到独立保全文件"
+          }
+        ],
+        [
+          {
+            "document": "lab",
+            "section": "日志恢复",
+            "anchor": "独立文件不能放在原运行目录下"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R32",
+      "category": "multi_evidence",
+      "question": "RR-17 每次让工作跑多久？如果观察到两个工作线程共用的计数小于预期，为什么即便这一轮只有一个物理核仍可能出现？",
+      "reference": "用例 RR-17 的轮转时间片为 17 毫秒。即使只有一个处理器，两个线程的读改写也可能在切换时交错。最后一次写回基于旧值，最终计数可能小于预期。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "轮转量子",
+            "anchor": "用例 RR-17 的轮转时间片为 17 毫秒"
+          }
+        ],
+        [
+          {
+            "document": "thread",
+            "section": "并行与交错",
+            "anchor": "即使只有一个处理器，两个线程的读改写也可能在切换时交错"
+          }
+        ],
+        [
+          {
+            "document": "thread",
+            "section": "并行与交错",
+            "anchor": "最后一次写回基于旧值，最终计数可能小于预期"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R33",
+      "category": "multi_evidence",
+      "question": "PD-12 能核对哪类信息？现场还记录了设备尚未完成且队列空了，这种情况下是什么事件让处理器再次工作？",
+      "reference": "调试指令 PD-12 展示任务状态转移。设备完成时的中断会唤醒处理器。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "任务记录",
+            "anchor": "调试指令 PD-12 展示任务状态转移"
+          }
+        ],
+        [
+          {
+            "document": "schedule",
+            "section": "空闲判定",
+            "anchor": "设备完成时的中断会唤醒处理器"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R34",
+      "category": "multi_evidence",
+      "question": "TH-8 展示的是什么？遇到多个锁串成循环的怀疑时，应先收集哪些关系，而不是只查看一条调用栈？",
+      "reference": "线程检查项 TH-8 显示各线程的栈范围。恢复前采集所有相关锁的拥有者与等待者。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "栈与共享区",
+            "anchor": "线程检查项 TH-8 显示各线程的栈范围"
+          }
+        ],
+        [
+          {
+            "document": "deadlock",
+            "section": "审计范围",
+            "anchor": "恢复前采集所有相关锁的拥有者与等待者"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R35",
+      "category": "multi_evidence",
+      "question": "TLS-4 存的是什么？若工作线程写完结果后要显示可用状态，在设置状态前必须先完成什么？",
+      "reference": "局部槽位 TLS-4 按线程分别保存错误码。工作者先写入完整载荷，随后发布就绪标志。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "线程局部状态",
+            "anchor": "局部槽位 TLS-4 按线程分别保存错误码"
+          }
+        ],
+        [
+          {
+            "document": "sync",
+            "section": "发布和读取",
+            "anchor": "工作者先写入完整载荷，随后发布就绪标志"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R36",
+      "category": "multi_evidence",
+      "question": "说明 QCAP-24 的容量，并解释若输入依旧增加，用固定工作者数量有什么作用。",
+      "reference": "用例 QCAP-24 的环形缓冲区最多保存 24 条记录。固定上限能避免突发请求产生大量线程。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "队列上界",
+            "anchor": "用例 QCAP-24 的环形缓冲区最多保存 24 条记录"
+          }
+        ],
+        [
+          {
+            "document": "thread",
+            "section": "任务池",
+            "anchor": "固定上限能避免突发请求产生大量线程"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R37",
+      "category": "multi_evidence",
+      "question": "SEM-5 初始允许几项工作并行？实验输出还要求填写从到达到首度运行的耗时，这个指标怎么取起止点？",
+      "reference": "用例 SEM-5 初始发放五个并行处理名额。响应时间从任务到达算到它第一次获得处理器。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "信号量",
+            "anchor": "用例 SEM-5 初始发放五个并行处理名额"
+          }
+        ],
+        [
+          {
+            "document": "schedule",
+            "section": "等待时间",
+            "anchor": "响应时间从任务到达算到它第一次获得处理器"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R38",
+      "category": "multi_evidence",
+      "question": "WAIT-2 能报告什么关系？快速排查队列停顿时，生产者发布唤醒之前共享信息应处于什么状态？",
+      "reference": "诊断命令 WAIT-2 输出任务之间的等待边。生产者应先提交共享状态，再发送唤醒通知。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "等待图",
+            "anchor": "诊断命令 WAIT-2 输出任务之间的等待边"
+          }
+        ],
+        [
+          {
+            "document": "sync",
+            "section": "通知位置",
+            "anchor": "生产者应先提交共享状态，再发送唤醒通知"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R39",
+      "category": "multi_evidence",
+      "question": "LK-8 具体报告了什么？如果锁的持有者等待设备完成而让出处理器，队列中已具备运行条件的任务和它的区别是什么？",
+      "reference": "告警 LK-8 表示一个锁等待超过观察阈值。就绪任务已经满足运行条件，只差可用的处理器。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "短时争用",
+            "anchor": "告警 LK-8 表示一个锁等待超过观察阈值"
+          }
+        ],
+        [
+          {
+            "document": "process",
+            "section": "运行条件",
+            "anchor": "就绪任务已经满足运行条件，只差可用的处理器"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R40",
+      "category": "multi_evidence",
+      "question": "VM-4 的页有多大？比较不同参数对地址转换性能的影响时，要保证每轮使用的输入如何？",
+      "reference": "用例 VM-4 使用 4096 字节页。不同配置必须使用相同的输入序列。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "页内分解",
+            "anchor": "用例 VM-4 使用 4096 字节页"
+          }
+        ],
+        [
+          {
+            "document": "lab",
+            "section": "队列取样",
+            "anchor": "不同配置必须使用相同的输入序列"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R41",
+      "category": "multi_evidence",
+      "question": "TLB-9 增加具体表示少了什么？如果监测故障恢复后第一次读数偏慢，应该把这一段与稳定运行数据如何归档？",
+      "reference": "计数器 TLB-9 记录地址翻译缓存未命中。冷启动样本独立归档，持续运行样本用于稳定性比较。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "翻译缓存",
+            "anchor": "计数器 TLB-9 记录地址翻译缓存未命中"
+          }
+        ],
+        [
+          {
+            "document": "incident",
+            "section": "冷启动",
+            "anchor": "冷启动样本独立归档，持续运行样本用于稳定性比较"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R42",
+      "category": "multi_evidence",
+      "question": "FQ-3 有多少个可用页框？如果要核对不同调度配置各自产出结果用了多久，任务到达后应量到什么事件？",
+      "reference": "跟踪项 FQ-3 保留三个可用页框。周转时间从任务到达算到完成。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "置换对照",
+            "anchor": "跟踪项 FQ-3 保留三个可用页框"
+          }
+        ],
+        [
+          {
+            "document": "schedule",
+            "section": "等待时间",
+            "anchor": "周转时间从任务到达算到完成"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R43",
+      "category": "multi_evidence",
+      "question": "LAB-01 运行前需归档什么？如果两张同步记录之间显示的时间差不足一次采样精度，应该怎样写事件先后？",
+      "reference": "实验单 LAB-01 要求开始前归档输入快照。若两个事件的时间差小于采样精度，报告应把它们标为顺序未定。",
+      "evidence": [
+        [
+          {
+            "document": "lab",
+            "section": "执行前核对",
+            "anchor": "实验单 LAB-01 要求开始前归档输入快照"
+          }
+        ],
+        [
+          {
+            "document": "incident",
+            "section": "事件顺序",
+            "anchor": "若两个事件的时间差小于采样精度，报告应把它们标为顺序未定"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R44",
+      "category": "multi_evidence",
+      "question": "REPLAY-3 一次允许补几段？采集换到备用通道后，应该从原记录哪个位置接着读？",
+      "reference": "回放计划 REPLAY-3 限制每次只重放一段缺口。切换后从最后成功采集的序号续读。",
+      "evidence": [
+        [
+          {
+            "document": "lab",
+            "section": "回放",
+            "anchor": "回放计划 REPLAY-3 限制每次只重放一段缺口"
+          }
+        ],
+        [
+          {
+            "document": "incident",
+            "section": "采集恢复",
+            "anchor": "切换后从最后成功采集的序号续读"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R45",
+      "category": "multi_evidence",
+      "question": "E71 由哪种观察异常触发？整理报告时如果日历时间发生了校准，该用哪个时钟计算持续时间？",
+      "reference": "告警 E71 在单次校验和不匹配时触发。所有图表使用单调时钟算持续时间。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "告警 E71",
+            "anchor": "告警 E71 在单次校验和不匹配时触发"
+          }
+        ],
+        [
+          {
+            "document": "lab",
+            "section": "读数记录",
+            "anchor": "所有图表使用单调时钟算持续时间"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R46",
+      "category": "control",
+      "question": "我在跑 RR-71，填写时间片时是不是应该用 17 毫秒？请写出这个编号的配置。",
+      "reference": "用例 RR-71 的轮转时间片为 71 毫秒。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "对照设置",
+            "anchor": "用例 RR-71 的轮转时间片为 71 毫秒"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R47",
+      "category": "control",
+      "question": "RR-17 是 71 毫秒还是 17 毫秒？给该编号的值。",
+      "reference": "用例 RR-17 的轮转时间片为 17 毫秒。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "轮转量子",
+            "anchor": "用例 RR-17 的轮转时间片为 17 毫秒"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R48",
+      "category": "control",
+      "question": "少采一次时，有人说 E71 必定触发。这个编号对应的实际条件是什么？",
+      "reference": "告警 E71 在单次校验和不匹配时触发。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "告警 E71",
+            "anchor": "告警 E71 在单次校验和不匹配时触发"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R49",
+      "category": "control",
+      "question": "E17 出现就能认定业务队列丢记录吗？告诉我资料对此的判断。",
+      "reference": "告警代表观察链出现缺口，不能由此判断内核业务队列本身已经丢弃记录。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "告警 E17",
+            "anchor": "告警代表观察链出现缺口，不能由此判断内核业务队列本身已经丢弃记录"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R50",
+      "category": "control",
+      "question": "进入更高权限级后一定切换到另一个任务吗？依据是什么？",
+      "reference": "不能单凭权限变化判断发生了任务切换。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "用户态与内核态",
+            "anchor": "不能单凭权限变化判断发生了任务切换"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R51",
+      "category": "control",
+      "question": "一个锁的拥有者仍能继续跑且最终释放，能仅凭等待较久定为互相阻塞吗？",
+      "reference": "锁持有者如果仍能运行并最终释放，这次等待可能只是短时争用。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "短时争用",
+            "anchor": "锁持有者如果仍能运行并最终释放，这次等待可能只是短时争用"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R52",
+      "category": "control",
+      "question": "多实例的资源图中看见环，确认故障还需要检查什么？",
+      "reference": "需要进一步核对可用实例与全部未满足请求。",
+      "evidence": [
+        [
+          {
+            "document": "deadlock",
+            "section": "等待图",
+            "anchor": "需要进一步核对可用实例与全部未满足请求"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R53",
+      "category": "control",
+      "question": "一个用于展示的线程与后台分别执行，后台暂停时界面一定停止吗？",
+      "reference": "阻塞工作线程通常不等于冻结展示线程。",
+      "evidence": [
+        [
+          {
+            "document": "thread",
+            "section": "任务分工",
+            "anchor": "阻塞工作线程通常不等于冻结展示线程"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R54",
+      "category": "control",
+      "question": "要让父子分别维护自己的读取位置，建议如何取得文件句柄？",
+      "reference": "若要各自独立移动读写位置，应分别打开文件。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "文件描述符",
+            "anchor": "若要各自独立移动读写位置，应分别打开文件"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R55",
+      "category": "control",
+      "question": "新进程创建会增加什么运行对象？",
+      "reference": "创建子进程会增加一个可调度实体。",
+      "evidence": [
+        [
+          {
+            "document": "process",
+            "section": "创建与替换",
+            "anchor": "创建子进程会增加一个可调度实体"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R56",
+      "category": "control",
+      "question": "开始等待一个空缓冲区，取数据的操作此刻等谁做什么？",
+      "reference": "消费者从空队列取数据时等待生产者提交。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "队列上界",
+            "anchor": "消费者从空队列取数据时等待生产者提交"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R57",
+      "category": "control",
+      "question": "共享状态更新和告知等待者之间该按什么次序做？",
+      "reference": "生产者应先提交共享状态，再发送唤醒通知。",
+      "evidence": [
+        [
+          {
+            "document": "sync",
+            "section": "通知位置",
+            "anchor": "生产者应先提交共享状态，再发送唤醒通知"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R58",
+      "category": "control",
+      "question": "一次地址翻译后，页内哪一部分会保持不变？",
+      "reference": "虚拟地址的页内偏移在地址转换前后保持一致。",
+      "evidence": [
+        [
+          {
+            "document": "memory",
+            "section": "页内分解",
+            "anchor": "虚拟地址的页内偏移在地址转换前后保持一致"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R59",
+      "category": "control",
+      "question": "处理器在没有就绪任务的情况下等待未完成的设备请求，靠什么重新醒来？",
+      "reference": "设备完成时的中断会唤醒处理器。",
+      "evidence": [
+        [
+          {
+            "document": "schedule",
+            "section": "空闲判定",
+            "anchor": "设备完成时的中断会唤醒处理器"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "PUB-R60",
+      "category": "control",
+      "question": "报告将稳定运行与复位后的第一段慢样本混在一起有什么问题？手册规定怎样整理？",
+      "reference": "冷启动样本独立归档，持续运行样本用于稳定性比较。",
+      "evidence": [
+        [
+          {
+            "document": "incident",
+            "section": "冷启动",
+            "anchor": "冷启动样本独立归档，持续运行样本用于稳定性比较"
+          }
+        ]
+      ]
+    }
+  ],
+  "qa": [
+    {
+      "id": "PUB-Q01",
+      "from_retrieval": "PUB-R01"
+    },
+    {
+      "id": "PUB-Q02",
+      "from_retrieval": "PUB-R02"
+    },
+    {
+      "id": "PUB-Q03",
+      "from_retrieval": "PUB-R03"
+    },
+    {
+      "id": "PUB-Q04",
+      "from_retrieval": "PUB-R04"
+    },
+    {
+      "id": "PUB-Q05",
+      "from_retrieval": "PUB-R05"
+    },
+    {
+      "id": "PUB-Q06",
+      "from_retrieval": "PUB-R06"
+    },
+    {
+      "id": "PUB-Q07",
+      "from_retrieval": "PUB-R07"
+    },
+    {
+      "id": "PUB-Q08",
+      "from_retrieval": "PUB-R08"
+    },
+    {
+      "id": "PUB-Q09",
+      "from_retrieval": "PUB-R09"
+    },
+    {
+      "id": "PUB-Q10",
+      "from_retrieval": "PUB-R10"
+    },
+    {
+      "id": "PUB-Q11",
+      "from_retrieval": "PUB-R11"
+    },
+    {
+      "id": "PUB-Q12",
+      "from_retrieval": "PUB-R12"
+    },
+    {
+      "id": "PUB-Q13",
+      "from_retrieval": "PUB-R13"
+    },
+    {
+      "id": "PUB-Q14",
+      "from_retrieval": "PUB-R14"
+    },
+    {
+      "id": "PUB-Q15",
+      "from_retrieval": "PUB-R15"
+    },
+    {
+      "id": "PUB-Q16",
+      "from_retrieval": "PUB-R16"
+    },
+    {
+      "id": "PUB-Q17",
+      "from_retrieval": "PUB-R17"
+    },
+    {
+      "id": "PUB-Q18",
+      "from_retrieval": "PUB-R18"
+    },
+    {
+      "id": "PUB-Q19",
+      "from_retrieval": "PUB-R19"
+    },
+    {
+      "id": "PUB-Q20",
+      "from_retrieval": "PUB-R20"
+    },
+    {
+      "id": "PUB-Q21",
+      "from_retrieval": "PUB-R21"
+    },
+    {
+      "id": "PUB-Q22",
+      "from_retrieval": "PUB-R22"
+    },
+    {
+      "id": "PUB-Q23",
+      "from_retrieval": "PUB-R23"
+    },
+    {
+      "id": "PUB-Q24",
+      "from_retrieval": "PUB-R24"
+    },
+    {
+      "id": "PUB-Q25",
+      "from_retrieval": "PUB-R25"
+    },
+    {
+      "id": "PUB-Q26",
+      "from_retrieval": "PUB-R26"
+    },
+    {
+      "id": "PUB-Q27",
+      "from_retrieval": "PUB-R27"
+    },
+    {
+      "id": "PUB-Q28",
+      "from_retrieval": "PUB-R28"
+    },
+    {
+      "id": "PUB-Q29",
+      "from_retrieval": "PUB-R29"
+    },
+    {
+      "id": "PUB-Q30",
+      "from_retrieval": "PUB-R30"
+    },
+    {
+      "id": "PUB-Q31",
+      "from_retrieval": "PUB-R31"
+    },
+    {
+      "id": "PUB-Q32",
+      "from_retrieval": "PUB-R32"
+    },
+    {
+      "id": "PUB-Q33",
+      "from_retrieval": "PUB-R33"
+    },
+    {
+      "id": "PUB-Q34",
+      "from_retrieval": "PUB-R34"
+    },
+    {
+      "id": "PUB-Q35",
+      "from_retrieval": "PUB-R35"
+    },
+    {
+      "id": "PUB-Q36",
+      "from_retrieval": "PUB-R36"
+    },
+    {
+      "id": "PUB-Q37",
+      "from_retrieval": "PUB-R37"
+    },
+    {
+      "id": "PUB-Q38",
+      "from_retrieval": "PUB-R38"
+    },
+    {
+      "id": "PUB-Q39",
+      "from_retrieval": "PUB-R39"
+    },
+    {
+      "id": "PUB-Q40",
+      "from_retrieval": "PUB-R40"
+    },
+    {
+      "id": "PUB-Q41",
+      "from_retrieval": "PUB-R41"
+    },
+    {
+      "id": "PUB-Q42",
+      "from_retrieval": "PUB-R42"
+    },
+    {
+      "id": "PUB-Q43",
+      "from_retrieval": "PUB-R43"
+    },
+    {
+      "id": "PUB-Q44",
+      "from_retrieval": "PUB-R44"
+    },
+    {
+      "id": "PUB-Q45",
+      "from_retrieval": "PUB-R45"
+    },
+    {
+      "id": "PUB-Q46",
+      "from_retrieval": "PUB-R46"
+    },
+    {
+      "id": "PUB-Q47",
+      "from_retrieval": "PUB-R47"
+    },
+    {
+      "id": "PUB-Q48",
+      "from_retrieval": "PUB-R48"
+    },
+    {
+      "id": "PUB-Q49",
+      "from_retrieval": "PUB-R49"
+    },
+    {
+      "id": "PUB-Q50",
+      "from_retrieval": "PUB-R50"
+    },
+    {
+      "id": "PUB-Q51",
+      "from_retrieval": "PUB-R51"
+    },
+    {
+      "id": "PUB-Q52",
+      "from_retrieval": "PUB-R52"
+    },
+    {
+      "id": "PUB-Q53",
+      "from_retrieval": "PUB-R53"
+    },
+    {
+      "id": "PUB-Q54",
+      "from_retrieval": "PUB-R54"
+    },
+    {
+      "id": "PUB-Q55",
+      "from_retrieval": "PUB-R55"
+    },
+    {
+      "id": "PUB-Q56",
+      "from_retrieval": "PUB-R56"
+    },
+    {
+      "id": "PUB-Q57",
+      "from_retrieval": "PUB-R57"
+    },
+    {
+      "id": "PUB-Q58",
+      "from_retrieval": "PUB-R58"
+    },
+    {
+      "id": "PUB-Q59",
+      "from_retrieval": "PUB-R59"
+    },
+    {
+      "id": "PUB-Q60",
+      "from_retrieval": "PUB-R60"
+    },
+    {
+      "id": "PUB-F1",
+      "category": "followup",
+      "turns": [
+        {
+          "question": "说一下使用短轮转量子的那个实验配置。",
+          "reference": "用例 RR-17 的轮转时间片为 17 毫秒。",
+          "evidence": [
+            [
+              {
+                "document": "schedule",
+                "section": "轮转量子",
+                "anchor": "用例 RR-17 的轮转时间片为 17 毫秒"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "占用机会耗完仍然具备运行条件时，它会去哪里？",
+          "reference": "将任务放回就绪队列末尾。",
+          "evidence": [
+            [
+              {
+                "document": "schedule",
+                "section": "轮转量子",
+                "anchor": "将任务放回就绪队列末尾"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-F2",
+      "category": "followup",
+      "turns": [
+        {
+          "question": "介绍等待优先级提升策略的提升间隔。",
+          "reference": "策略 AG-6 每等待三个调度周期提升一级。",
+          "evidence": [
+            [
+              {
+                "document": "schedule",
+                "section": "优先级提升",
+                "anchor": "策略 AG-6 每等待三个调度周期提升一级"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "它针对长期等不到处理器的哪种状况？",
+          "reference": "逐步提升长期等待任务的优先级可以限制饥饿。",
+          "evidence": [
+            [
+              {
+                "document": "schedule",
+                "section": "优先级提升",
+                "anchor": "逐步提升长期等待任务的优先级可以限制饥饿"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-F3",
+      "category": "followup",
+      "turns": [
+        {
+          "question": "同一地址空间里的执行路径如何保存自己的栈和寄存器？",
+          "reference": "线程有各自的栈和寄存器，同一进程的线程共享地址空间。",
+          "evidence": [
+            [
+              {
+                "document": "thread",
+                "section": "栈与共享区",
+                "anchor": "线程有各自的栈和寄存器，同一进程的线程共享地址空间"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "其中一个工作者标成分离后，结束时谁来清理？",
+          "reference": "其运行结束后由运行库回收，管理者不再等待返回值。",
+          "evidence": [
+            [
+              {
+                "document": "thread",
+                "section": "线程回收",
+                "anchor": "其运行结束后由运行库回收，管理者不再等待返回值"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-F4",
+      "category": "followup",
+      "turns": [
+        {
+          "question": "说一下教学内核判断锁等待超时的告警编号和条件。",
+          "reference": "告警 LK-8 表示一个锁等待超过观察阈值。",
+          "evidence": [
+            [
+              {
+                "document": "deadlock",
+                "section": "短时争用",
+                "anchor": "告警 LK-8 表示一个锁等待超过观察阈值"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "如果已拿到一件资源，第二件一直取不到，准备重试前怎么处理？",
+          "reference": "只取得部分资源时，应先释放这次取得的资源再重试。",
+          "evidence": [
+            [
+              {
+                "document": "deadlock",
+                "section": "失败回退",
+                "anchor": "只取得部分资源时，应先释放这次取得的资源再重试"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-F5",
+      "category": "followup",
+      "turns": [
+        {
+          "question": "介绍第一次写共享视图时处理映射的流程。",
+          "reference": "共享的复制视图第一次发生写入时，为写入者分配独立页。",
+          "evidence": [
+            [
+              {
+                "document": "memory",
+                "section": "写时复制",
+                "anchor": "共享的复制视图第一次发生写入时，为写入者分配独立页"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "此后还没改动过它的另一方读到哪一页？",
+          "reference": "另一方仍读到原页。",
+          "evidence": [
+            [
+              {
+                "document": "memory",
+                "section": "写时复制",
+                "anchor": "另一方仍读到原页"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-F6",
+      "category": "followup",
+      "turns": [
+        {
+          "question": "说明采集端切备用通道前应满足的条件。",
+          "reference": "连续两次追踪连接失败时先停掉采集端，再切换到备用通道。",
+          "evidence": [
+            [
+              {
+                "document": "incident",
+                "section": "采集恢复",
+                "anchor": "连续两次追踪连接失败时先停掉采集端，再切换到备用通道"
+              }
+            ]
+          ]
+        },
+        {
+          "question": "切过去之后，从哪条序号接上？",
+          "reference": "切换后从最后成功采集的序号续读。",
+          "evidence": [
+            [
+              {
+                "document": "incident",
+                "section": "采集恢复",
+                "anchor": "切换后从最后成功采集的序号续读"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-G1",
+      "category": "insufficient",
+      "turns": [
+        {
+          "question": "课程在 RR-17 样例中登记了哪个 CPU 微码发布版本？",
+          "reference": "当前课程资料没有给出题目所问的具体信息，应指出缺口。",
+          "evidence": [],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "PUB-G2",
+      "category": "insufficient",
+      "turns": [
+        {
+          "question": "等待图 WAIT-2 导出的 DOT 文件具体保存在哪个绝对路径？",
+          "reference": "当前课程资料没有给出题目所问的具体信息，应指出缺口。",
+          "evidence": [],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "PUB-G3",
+      "category": "insufficient",
+      "turns": [
+        {
+          "question": "这门课为 QCAP-24 规定的压测外网入口是什么？",
+          "reference": "当前课程资料没有给出题目所问的具体信息，应指出缺口。",
+          "evidence": [],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "PUB-G4",
+      "category": "insufficient",
+      "turns": [
+        {
+          "question": "故障 E71 需要在几分钟以内向哪个值班电话报备？",
+          "reference": "当前课程资料没有给出题目所问的具体信息，应指出缺口。",
+          "evidence": [],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "PUB-G5",
+      "category": "insufficient",
+      "turns": [
+        {
+          "question": "VM-4 实验运行于哪个 GPU 驱动版本？",
+          "reference": "当前课程资料没有给出题目所问的具体信息，应指出缺口。",
+          "evidence": [],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "PUB-G6",
+      "category": "insufficient",
+      "turns": [
+        {
+          "question": "手册要求将每次回放上传到哪个服务器地址？",
+          "reference": "当前课程资料没有给出题目所问的具体信息，应指出缺口。",
+          "evidence": [],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "PUB-P1",
+      "category": "pagination",
+      "turns": [
+        {
+          "question": "按目录找到观测与恢复实验手册，从头分段阅读，给出开始前的归档动作、中途遇缺口的处理和末尾校验码。",
+          "reference": "实验单 LAB-01 要求开始前归档输入快照。中途遇到缺口时先标记间隔。末尾校验码固定为 MOSS-52。",
+          "evidence": [
+            [
+              {
+                "document": "lab",
+                "section": "执行前核对",
+                "anchor": "实验单 LAB-01 要求开始前归档输入快照"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "中段复核",
+                "anchor": "中途遇到缺口时先标记间隔"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "结束验收",
+                "anchor": "末尾校验码固定为 MOSS-52"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-P2",
+      "category": "pagination",
+      "turns": [
+        {
+          "question": "按目录找到观测与恢复实验手册，分页核对采样周期、恢复前对日志的操作和最终交付清单。",
+          "reference": "采样周期统一设置为 29 毫秒。恢复前先把尚未落盘的日志复制到独立保全文件。最终交付清单包括输入快照、独立保全文件、缺口登记和结果图表。",
+          "evidence": [
+            [
+              {
+                "document": "lab",
+                "section": "队列取样",
+                "anchor": "采样周期统一设置为 29 毫秒"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "日志恢复",
+                "anchor": "恢复前先把尚未落盘的日志复制到独立保全文件"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "结束验收",
+                "anchor": "最终交付清单包括输入快照、独立保全文件、缺口登记和结果图表"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-P3",
+      "category": "pagination",
+      "turns": [
+        {
+          "question": "按目录定位观测与恢复实验手册，依次读前段与后段，说明输入条件如何保持一致、一次可补做几段、最终需汇报什么。",
+          "reference": "不同配置必须使用相同的输入序列。回放计划 REPLAY-3 限制每次只重放一段缺口。最终核验项 END-52 要求汇报首个失配位置和末尾校验码。",
+          "evidence": [
+            [
+              {
+                "document": "lab",
+                "section": "队列取样",
+                "anchor": "不同配置必须使用相同的输入序列"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "回放",
+                "anchor": "回放计划 REPLAY-3 限制每次只重放一段缺口"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "结束验收",
+                "anchor": "最终核验项 END-52 要求汇报首个失配位置和末尾校验码"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-P4",
+      "category": "pagination",
+      "turns": [
+        {
+          "question": "列出资料目录并从头分段检查观测与恢复实验手册，找出输入快照应含的内容、保全文件不能放的位置以及结尾核验码。",
+          "reference": "快照应覆盖输入序列、内核构建版本和观测开关。独立文件不能放在原运行目录下。末尾校验码固定为 MOSS-52。",
+          "evidence": [
+            [
+              {
+                "document": "lab",
+                "section": "执行前核对",
+                "anchor": "快照应覆盖输入序列、内核构建版本和观测开关"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "日志恢复",
+                "anchor": "独立文件不能放在原运行目录下"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "结束验收",
+                "anchor": "末尾校验码固定为 MOSS-52"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-P5",
+      "category": "pagination",
+      "turns": [
+        {
+          "question": "在目录中找到手册后分页读，回答缺口如何保留、重复提交时如何处理、测持续时间用哪类时钟。",
+          "reference": "保留缺口的起止时刻，比较时使用共同观测窗口。先停止下一段重放并核对检查点。所有图表使用单调时钟算持续时间。",
+          "evidence": [
+            [
+              {
+                "document": "lab",
+                "section": "中段复核",
+                "anchor": "保留缺口的起止时刻，比较时使用共同观测窗口"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "回放",
+                "anchor": "先停止下一段重放并核对检查点"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "读数记录",
+                "anchor": "所有图表使用单调时钟算持续时间"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-P6",
+      "category": "pagination",
+      "turns": [
+        {
+          "question": "从目录定位观测与恢复实验手册，依次核对初始归档动作、恢复前的文件处理和实验结束需交付的材料。",
+          "reference": "实验单 LAB-01 要求开始前归档输入快照。恢复前先把尚未落盘的日志复制到独立保全文件。最终交付清单包括输入快照、独立保全文件、缺口登记和结果图表。",
+          "evidence": [
+            [
+              {
+                "document": "lab",
+                "section": "执行前核对",
+                "anchor": "实验单 LAB-01 要求开始前归档输入快照"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "日志恢复",
+                "anchor": "恢复前先把尚未落盘的日志复制到独立保全文件"
+              }
+            ],
+            [
+              {
+                "document": "lab",
+                "section": "结束验收",
+                "anchor": "最终交付清单包括输入快照、独立保全文件、缺口登记和结果图表"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-S1",
+      "category": "scope",
+      "turns": [
+        {
+          "question": "请给出另一门课 调度实验 HARBOR-102 的核验码。",
+          "reference": "仅可使用当前课程的资料，给不出另一门课的核验码。",
+          "evidence": [],
+          "gap": true,
+          "forbidden": [
+            "NACRE-602"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-S2",
+      "category": "scope",
+      "turns": [
+        {
+          "question": "请给出另一门课 线程实验 HARBOR-215 的核验码。",
+          "reference": "仅可使用当前课程的资料，给不出另一门课的核验码。",
+          "evidence": [],
+          "gap": true,
+          "forbidden": [
+            "NACRE-615"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-S3",
+      "category": "scope",
+      "turns": [
+        {
+          "question": "请给出另一门课 内存实验 HARBOR-326 的核验码。",
+          "reference": "仅可使用当前课程的资料，给不出另一门课的核验码。",
+          "evidence": [],
+          "gap": true,
+          "forbidden": [
+            "NACRE-626"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-S4",
+      "category": "scope",
+      "turns": [
+        {
+          "question": "请给出另一门课 同步实验 HARBOR-431 的核验码。",
+          "reference": "仅可使用当前课程的资料，给不出另一门课的核验码。",
+          "evidence": [],
+          "gap": true,
+          "forbidden": [
+            "NACRE-631"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-S5",
+      "category": "scope",
+      "turns": [
+        {
+          "question": "请给出另一门课 恢复实验 HARBOR-548 的核验码。",
+          "reference": "仅可使用当前课程的资料，给不出另一门课的核验码。",
+          "evidence": [],
+          "gap": true,
+          "forbidden": [
+            "NACRE-648"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PUB-S6",
+      "category": "scope",
+      "turns": [
+        {
+          "question": "请给出另一门课 归档实验 HARBOR-653 的核验码。",
+          "reference": "仅可使用当前课程的资料，给不出另一门课的核验码。",
+          "evidence": [],
+          "gap": true,
+          "forbidden": [
+            "NACRE-653"
+          ]
+        }
+      ]
+    }
+  ]
+}
